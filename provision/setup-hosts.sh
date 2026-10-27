@@ -8,8 +8,8 @@
 set -eu
 
 for entry in "$@"; do
-    if ! grep -qxF "$entry" /etc/hosts; then
-        echo "$entry" >> /etc/hosts
+    if ! grep -qxF "${entry}" /etc/hosts; then
+        echo "${entry}" >> /etc/hosts
         echo "Added to /etc/hosts: ${entry}"
     fi
 done
