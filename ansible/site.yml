@@ -1,0 +1,6 @@
+---
+- name: Apply common role to all servers
+  hosts: all
+  become: true
+  roles:
+    - common
