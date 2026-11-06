@@ -1,0 +1,8 @@
+---
+common_packages:
+ - chrony
+ - firewalld
+ - policycoreutils-python-utils
+ - nano
+ - bash-completion
+ - curl
