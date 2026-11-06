@@ -15,3 +15,17 @@ Stablish the common vagrant shared folder with only owner write permissions in t
 `cd /vagrant/ansible && ansible all -m ping`
 Ansible can read the config file without errors.
 
+## Issue 002: Playbook syntax check failed because anisble.posix
+
+### Symptoms
+When doing `cd /vagrant/ansible && ansible-playbook site.yml --syntax-check` in the control node, anisble.posix collection was not found.
+
+### Cause
+ansible.posix collection was not installed
+
+### Resolution
+We create the ansible requirements.yml file and add the ansible.posix collection with compatible version 1.5.0
+
+### Verification
+Syntax check was ok.
+
