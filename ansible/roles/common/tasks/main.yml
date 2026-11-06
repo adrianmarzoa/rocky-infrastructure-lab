@@ -27,3 +27,18 @@
     permanent: true
     immediate: true
     state: enabled
+
+- name: Apply SSH hardening
+  ansible.builtin.template:
+    src: sshd_config.j2
+    dest: /etc/ssh/sshd_config.d/ssh-hardening.conf
+    owner: root
+    group: root
+    mode: "0600"
+  notify: Reload SSH
+
+- name: Validate SHH configuration
+  ansible.builtin.shell:
+    cmd: sshd -t
+  changed_when: false
+

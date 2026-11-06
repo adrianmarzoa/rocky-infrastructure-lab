@@ -6,3 +6,8 @@ common_packages:
  - nano
  - bash-completion
  - curl
+
+# SSH security settings
+ssh_permit_root_login: "no"
+ssh_password_authentication: "no"
+ssh_max_auth_tries: 3
