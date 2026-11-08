@@ -6,6 +6,7 @@ common_packages:
  - nano
  - bash-completion
  - curl
+ - dnf-automatic
 
 # SSH security settings
 ssh_permit_root_login: "no"
