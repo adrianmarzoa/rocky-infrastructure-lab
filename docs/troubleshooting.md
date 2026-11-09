@@ -29,3 +29,19 @@ We create the ansible requirements.yml file and add the ansible.posix collection
 ### Verification
 Syntax check was ok.
 
+## Issue 003: Vagrant failed to mount the shared folder
+
+### Symptoms
+When doing `vagrant up` throws error: /sbin/mount.vboxsf: mounting failed with the error: No such device
+
+### Cause
+When we installed an older image of RockyLinux in another proyect in Virtualbox. Someway VBGuest Additions became outdated or uninstalled.
+
+### Resolution
+`vagrant plugin install vagrant-vbguest`. This plugin allows Vagrant to fix VBGuest Additions problems, checking VBox version and installing compatible versions.
+
+### Verification
+`vagrant up`. No errors.
+`vagrant ssh ctrl01`
+`cd /vagrant`. Can access the folder.
+`
