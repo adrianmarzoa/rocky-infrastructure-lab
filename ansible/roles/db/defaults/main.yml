@@ -1,0 +1,14 @@
+---
+# MariaDB configuration
+db_packages:
+  - mariadb-server
+  - python3-PyMySQL
+
+# Database config
+db_app_name: appdb
+db_app_password: "{{ vault_db_app_password }}"
+db_app_user: appuser
+db_client_host: "{{ hostvars['web01']['ansible_host'] }}"
+db_bind_address: "{{ hostvars['db01']['ansible_host'] }}"
+login_unix_socket: "/var/lib/mysql/mysql.sock"
+db_port: 3306

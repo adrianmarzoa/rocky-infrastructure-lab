@@ -1,0 +1,43 @@
+---
+- name: Install MariaDB server
+  ansible.builtin.package:
+    name: "{{ db_packages }}"
+    state: present
+
+- name: Start and enable MariaDB server
+  ansible.builtin.systemd_service:
+    name: "mariadb"
+    state: started
+    enabled: true
+
+- name: Allow MariaDB throw firewalld
+  ansible.posix.firewalld:
+    rich_rule: 'rule family="ipv4" source address="{{ db_client_host }}/32" port port="{{ db_port }}" protocol="tcp" accept' # Allow db connections only from web01
+    state: enabled
+    permanent: true
+    immediate: true
+
+- name: Apply MariaDB configuration
+  ansible.builtin.template:
+    src: server.cnf.j2
+    dest: /etc/my.cnf.d/server.cnf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: "Restart MariaDB"
+
+- name: Create app database
+  community.mysql.mysql_db:
+    name: "{{ db_app_name }}"
+    state: present
+    login_unix_socket: "{{ login_unix_socket }}"
+
+- name: Create app database user
+  community.mysql.mysql_user:
+    name: "{{ db_app_user }}"
+    host: "{{ db_client_host }}"
+    password: "{{ db_app_password }}"
+    priv: "{{ db_app_name }}.*:SELECT,INSERT,UPDATE,DELETE" # Principle of least privilege to the user to all appdb tables
+    state: present
+    login_unix_socket: "{{ login_unix_socket }}"
+    column_case_sensitive: true

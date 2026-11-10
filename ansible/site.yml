@@ -4,3 +4,9 @@
   become: true
   roles:
     - common
+
+- name: Apply db role to all databases
+  hosts: db
+  become: true
+  roles:
+    - db
