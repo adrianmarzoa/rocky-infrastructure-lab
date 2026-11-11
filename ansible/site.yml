@@ -10,3 +10,9 @@
   become: true
   roles:
     - db
+
+- name: Apply web role to all web servers
+  hosts: web
+  become: true
+  roles:
+    - web

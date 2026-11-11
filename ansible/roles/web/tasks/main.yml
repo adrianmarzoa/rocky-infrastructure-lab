@@ -1,0 +1,52 @@
+---
+- name: Install apache and tomcat
+  ansible.builtin.package:
+    name: "{{ web_packages }}"
+    state: present
+
+- name: Enable and start apache
+  ansible.builtin.systemd_service:
+    name: httpd
+    state: started
+    enabled: true
+
+- name: Enable and start tomcat
+  ansible.builtin.systemd_service:
+    name: tomcat
+    state: started
+    enabled: true
+
+- name: Apply apache reverse proxy configuration
+  ansible.builtin.template:
+    src: reverse-proxy.conf.j2
+    dest: /etc/httpd/conf.d/reverse-proxy.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload apache
+
+- name: Validate apache
+  ansible.builtin.shell:
+    cmd: httpd -t
+  changed_when: false
+
+- name: Allow apache to relay connections
+  ansible.posix.seboolean:
+    name: httpd_can_network_relay
+    state: true
+    persistent: true
+
+- name: Allow http connections in firewalld
+  ansible.posix.firewalld:
+    service: http
+    state: enabled
+    permanent: true
+    immediate: true
+
+- name: Copy test WAR to Tomcat
+  ansible.builtin.copy:
+    src: ROOT.war
+    dest: "{{ tomcat_app_path }}/ROOT.war"
+    owner: tomcat
+    group: tomcat
+    mode: "0644"

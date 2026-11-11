@@ -1,0 +1,18 @@
+---
+web_packages:
+  - java-17-openjdk-headless
+  - httpd
+  - tomcat
+
+# Apache configuration
+web_apache_port: 80
+
+# Tomcat configuration
+web_tomcat_port: 8080
+tomcat_app_path: "/var/lib/tomcat/webapps"
+
+# Database connection
+web_db_port: 3306
+web_db_name: appdb
+web_db_user: appuser
+web_db_host: "{{ hostvars['db01']['ansible_host'] }}"
