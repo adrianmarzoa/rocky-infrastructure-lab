@@ -61,3 +61,27 @@
     name: httpd_can_network_connect
     state: true
     persistent: true
+
+# Checkmk site configuration
+
+- name: Create a checkmk site
+  ansible.builtin.command:
+    cmd: "omd create {{ check_mk_site }}"
+    creates: "/omd/sites/{{ check_mk_site }}"
+
+- name: Start the site
+  ansible.builtin.command:
+    cmd: "omd start {{ check_mk_site }}"
+  changed_when: false
+  failed_when: false # Because it fails with exit code 2 if all site omd components are already running.
+
+- name: Check checkmk site autostart configuration
+  ansible.builtin.command:
+    cmd: "omd config {{ check_mk_site }} show AUTOSTART"
+  register: site_autostart
+  changed_when: false
+
+- name: Enable checkmk site autostart
+  ansible.builtin.command:
+    cmd: "omd config {{ check_mk_site }} set AUTOSTART on"
+  when: "site_autostart.stdout != 'on'"

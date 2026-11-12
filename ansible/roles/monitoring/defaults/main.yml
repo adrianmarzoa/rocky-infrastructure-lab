@@ -10,3 +10,5 @@ check_mk_pubkey: "Check_MK-pubkey.gpg"
 check_mk_pubkey_path: "{{ check_mk_path }}/{{ check_mk_pubkey }}"
 check_mk_pubkey_url: "https://download.checkmk.com/checkmk/Check_MK-pubkey.gpg"
 
+# Checkmk configuration
+check_mk_site: "monitoring"
