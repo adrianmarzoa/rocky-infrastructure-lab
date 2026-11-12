@@ -25,3 +25,24 @@
     cmd: dnf config-manager --set-enabled crb
   when: "crb_enabled.stdout == ''"
 
+# Download and install public key and checkmk server
+
+- name: Download Checkmk pubkey
+  ansible.builtin.get_url:
+    url: "{{ check_mk_pubkey_url }}"
+    dest: "{{ check_mk_pubkey_path }}"
+
+- name: Import Checkmk pubkey
+  ansible.builtin.rpm_key:
+    state: present
+    key: "{{ check_mk_pubkey_path }}"
+
+- name: Download Checkmk server
+  ansible.builtin.get_url:
+    url: "{{ check_mk_server_url }}"
+    dest: "{{ check_mk_package_path }}"
+
+- name: Install Checkmk server
+  ansible.builtin.dnf:
+    name: "{{ check_mk_package_path }}"
+    state: present

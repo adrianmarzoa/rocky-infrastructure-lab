@@ -2,3 +2,11 @@
 # Checkmk paths
 check_mk_path: "/var/tmp/checkmk"
 
+check_mk_package: "check-mk-community-2.5.0p19-el9-38.x86_64.rpm"
+check_mk_package_path: "{{ check_mk_path }}/{{ check_mk_package }}"
+check_mk_server_url: "https://download.checkmk.com/checkmk/2.5.0p19/check-mk-community-2.5.0p19-el9-38.x86_64.rpm"
+
+check_mk_pubkey: "Check_MK-pubkey.gpg"
+check_mk_pubkey_path: "{{ check_mk_path }}/{{ check_mk_pubkey }}"
+check_mk_pubkey_url: "https://download.checkmk.com/checkmk/Check_MK-pubkey.gpg"
+
