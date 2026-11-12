@@ -1,0 +1,9 @@
+---
+- name: Create checkmk directory
+  ansible.builtin.file:
+    path: "{{ check_mk_path }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+

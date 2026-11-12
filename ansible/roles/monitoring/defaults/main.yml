@@ -1,0 +1,4 @@
+---
+# Checkmk paths
+check_mk_path: "/var/tmp/checkmk"
+

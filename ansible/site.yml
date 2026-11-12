@@ -16,3 +16,9 @@
   become: true
   roles:
     - web
+
+- name: Apply monitoring role to mon01
+  hosts: monitoring
+  become: true
+  roles:
+    - monitoring
