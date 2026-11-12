@@ -22,3 +22,9 @@
   become: true
   roles:
     - monitoring
+
+- name: Install mkagent
+  hosts: all
+  become: true
+  roles:
+    - checkmk_agent

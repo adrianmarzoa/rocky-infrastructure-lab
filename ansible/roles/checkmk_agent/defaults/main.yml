@@ -1,0 +1,7 @@
+---
+# Checkmk agent
+checkmk_agent_package: "check-mk-agent-2.5.0p19-1.noarch.rpm"
+checkmk_agent_path: "/var/tmp/{{ checkmk_agent_package }}"
+check_mk_agent_url: "http://{{ hostvars['mon01']['ansible_host'] }}/{{ check_mk_site }}/check_mk/agents/{{ checkmk_agent_package }}"
+
+check_mk_site: "monitoring"

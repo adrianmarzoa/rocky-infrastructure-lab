@@ -1,0 +1,22 @@
+---
+
+# Download and install checkmk agent
+
+- name: Download checkmk agent
+  ansible.builtin.get_url:
+    url: "{{ check_mk_agent_url }}"
+    dest: "/var/tmp/{{ checkmk_agent_package }}"
+
+- name: Install checkmk agent
+  ansible.builtin.dnf:
+    name: "{{ checkmk_agent_path }}"
+    state: present
+
+# Permissions
+
+- name: Allow checkmk agent sockets receive connections from the monitoring server
+  ansible.posix.firewalld:
+    rich_rule: "rule family='ipv4' source address='{{ hostvars['mon01']['ansible_host'] }}' port port='6556' protocol='tcp' accept"
+    state: enabled
+    permanent: true
+    immediate: true
