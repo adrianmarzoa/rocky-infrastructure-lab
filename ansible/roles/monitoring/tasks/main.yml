@@ -7,3 +7,21 @@
     group: root
     mode: "0755"
 
+# Checkmk requirements
+
+- name: Install the EPEL repository
+  ansible.builtin.package:
+    name: epel-release
+    state: present
+
+- name: Check if CRB repository is enabled
+  ansible.builtin.command:
+    cmd: dnf repolist --enabled crb
+  register: crb_enabled
+  changed_when: false
+
+- name: Activate CRB repository
+  ansible.builtin.command:
+    cmd: dnf config-manager --set-enabled crb
+  when: "crb_enabled.stdout == ''"
+
