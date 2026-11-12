@@ -46,3 +46,18 @@
   ansible.builtin.dnf:
     name: "{{ check_mk_package_path }}"
     state: present
+
+# Permissions
+
+- name: Allow http connections in firewalld
+  ansible.posix.firewalld:
+    service: http
+    state: enabled
+    permanent: true
+    immediate: true
+
+- name: Allow checkmk HTTP connection in Selinux
+  ansible.posix.seboolean:
+    name: httpd_can_network_connect
+    state: true
+    persistent: true
