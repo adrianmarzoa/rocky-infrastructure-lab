@@ -34,4 +34,3 @@
   become: true
   roles:
     - rsyslog_server
-  tags: test

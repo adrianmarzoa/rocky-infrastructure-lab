@@ -3,3 +3,9 @@ rsyslog_server_log_path: "/var/log/remote"
 rsyslog_template_name: "remote_logs_templates"
 rsyslog_ruleset_name: "remote_logs_rules"
 rsyslog_server_port: 514
+
+# Allowed syslog clients
+rsyslog_allowed_clients:
+  - "{{ hostvars['ctrl01']['ansible_host'] }}"
+  - "{{ hostvars['web01']['ansible_host'] }}"
+  - "{{ hostvars['db01']['ansible_host'] }}"

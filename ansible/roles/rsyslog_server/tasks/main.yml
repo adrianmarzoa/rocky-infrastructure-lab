@@ -1,4 +1,7 @@
 ---
+
+# Rsyslog configuration
+
 - name: Install rsyslog
   ansible.builtin.package:
     name: rsyslog
@@ -31,3 +34,13 @@
     name: rsyslog
     state: started
     enabled: true
+
+# Permissions to accept TCP connections from clients
+
+- name: Allowing syslog connections from authorized clients
+  ansible.posix.firewalld:
+    rich_rule: "rule family='ipv4' source address='{{ item }}' port port='{{ rsyslog_server_port }}' protocol='tcp' accept"
+    state: enabled
+    permanent: true
+    immediate: true
+  loop: "{{ rsyslog_allowed_clients }}"
