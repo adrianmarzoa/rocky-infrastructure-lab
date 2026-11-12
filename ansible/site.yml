@@ -28,3 +28,10 @@
   become: true
   roles:
     - checkmk_agent
+
+- name: Apply rsyslog server role to mon01
+  hosts: monitoring
+  become: true
+  roles:
+    - rsyslog_server
+  tags: test

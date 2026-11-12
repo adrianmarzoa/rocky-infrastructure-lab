@@ -1,0 +1,24 @@
+module(load="imtcp")
+
+# Directory and log files creation template
+template(
+    name="{{ rsyslog_template_name }}"
+    type="string"
+    string="{{ rsyslog_server_log_path }}/%HOSTNAME%/syslog.log"
+)
+
+# Directory and log files creation rules
+ruleset(name="{{ rsyslog_ruleset_name }}"){
+    action(
+        type="omfile"
+        dynaFile="{{ rsyslog_template_name }}"
+        createDirs="on"
+    )
+}
+
+# Logs entry door
+input(
+    type="imtcp"
+    port="{{ rsyslog_server_port }}"
+    ruleset="{{ rsyslog_ruleset_name }}"
+)
