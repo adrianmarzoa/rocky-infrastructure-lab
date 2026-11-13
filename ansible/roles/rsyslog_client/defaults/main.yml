@@ -1,0 +1,3 @@
+---
+rsyslog_server: "{{ hostvars['mon01']['ansible_host'] }}"
+rsyslog_client_port: 514

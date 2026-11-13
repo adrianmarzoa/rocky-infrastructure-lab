@@ -1,0 +1,28 @@
+---
+
+# Rsyslog client configuration
+
+- name: Install rsyslog
+  ansible.builtin.package:
+    name: rsyslog
+    state: present
+
+- name: Deploy client centralized logs configuration
+  ansible.builtin.template:
+    src: client.conf.j2
+    dest: "/etc/rsyslog.d/client.conf"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart rsyslog
+
+- name: Check rsyslog configuration
+  ansible.builtin.command:
+    cmd: rsyslogd -N1 -f /etc/rsyslog.d/client.conf
+  changed_when: false
+
+- name: Enable and start rsyslog
+  ansible.builtin.systemd_service:
+    name: rsyslog
+    state: started
+    enabled: true

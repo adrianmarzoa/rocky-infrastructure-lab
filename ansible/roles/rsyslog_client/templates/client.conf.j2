@@ -1,0 +1,11 @@
+*.* action(
+    type="omfwd"
+    target="{{ rsyslog_server }}"
+    port="{{ rsyslog_client_port }}"
+    protocol="tcp"
+    
+    action.resumeRetryCount="-1"
+    queue.type="LinkedList"
+    queue.filename="remote_logs_queue"
+    queue.saveOnShutdown="on"
+)
