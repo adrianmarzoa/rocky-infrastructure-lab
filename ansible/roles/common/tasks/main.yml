@@ -35,12 +35,8 @@
     owner: root
     group: root
     mode: "0600"
+    validate: sshd -t -f %s
   notify: Reload SSH
-
-- name: Validate SHH configuration
-  ansible.builtin.shell:
-    cmd: sshd -t
-  changed_when: false
 
 - name: Apply dnf-automatic
   ansible.builtin.template:

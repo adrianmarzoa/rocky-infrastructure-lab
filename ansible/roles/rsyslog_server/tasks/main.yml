@@ -22,12 +22,8 @@
     owner: root
     group: root
     mode: "0644"
+    validate: rsyslogd -N1 -f %s
   notify: Restart rsyslog
-
-- name: Check rsyslog configuration
-  ansible.builtin.command:
-    cmd: rsyslogd -N1 -f /etc/rsyslog.d/server.conf
-  changed_when: false
 
 - name: Enable and start rsyslog
   ansible.builtin.systemd_service:

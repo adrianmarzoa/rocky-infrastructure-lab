@@ -24,6 +24,7 @@
     owner: root
     group: root
     mode: "0644"
+    validate: mariadb --defaults-file=%s --validate-config
   notify: "Restart MariaDB"
 
 - name: Create app database
