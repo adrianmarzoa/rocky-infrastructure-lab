@@ -1,0 +1,22 @@
+#!/bin/bash
+
+set -eu
+
+# Set script variables
+BACKUP_PATH="{{ backup_path }}"
+BACKUP_SOURCE="{{ backup_source_path }}"
+TIMESTAMP="$(date +%Y-%m-%d_%H-%M-%S)"
+BACKUP_FILE="${BACKUP_PATH}/etc_${TIMESTAMP}.tar.gz"
+BACKUP_SERVER="{{ backup_server }}"
+
+mkdir -p "${BACKUP_PATH}"
+
+# Create local backup
+tar -czpf "${BACKUP_FILE}" "${BACKUP_SOURCE}"
+
+echo "Backup created successfully: ${BACKUP_FILE}"
+
+# Transfer backup to monitoring server
+rsync -av --mkpath -e "ssh -i {{ backup_ssh_private_key }} -o BatchMode=yes" ${BACKUP_FILE} backup@${BACKUP_SERVER}:${BACKUP_PATH}
+
+echo "Backup transfered successfully to ${BACKUP_SERVER} at folder: ${BACKUP_PATH}"

@@ -31,3 +31,13 @@
   ansible.builtin.dnf:
     name: rsync
     state: present
+
+# Backup
+- name: Deploy /etc backup script
+  ansible.builtin.template:
+    src: backup_etc.sh.j2
+    dest: /usr/local/sbin/backup_etc.sh
+    owner: root
+    group: root
+    mode: "0750"
+  tags: test
