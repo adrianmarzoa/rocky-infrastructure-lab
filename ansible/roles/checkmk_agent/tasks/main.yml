@@ -11,6 +11,7 @@
   ansible.builtin.dnf:
     name: "{{ checkmk_agent_path }}"
     state: present
+    disable_gpg_check: true
 
 # Permissions
 

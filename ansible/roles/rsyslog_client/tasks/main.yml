@@ -1,9 +1,8 @@
 ---
-
 # Rsyslog client configuration
 
 - name: Install rsyslog
-  ansible.builtin.package:
+  ansible.builtin.dnf:
     name: rsyslog
     state: present
 

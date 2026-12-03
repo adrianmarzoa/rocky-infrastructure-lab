@@ -1,6 +1,6 @@
 ---
 - name: Install base packages
-  ansible.builtin.package:
+  ansible.builtin.dnf:
     name: "{{ common_packages }}"
     state: present
 

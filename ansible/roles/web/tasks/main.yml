@@ -1,6 +1,6 @@
 ---
 - name: Install apache and tomcat
-  ansible.builtin.package:
+  ansible.builtin.dnf:
     name: "{{ web_packages }}"
     state: present
 

@@ -10,7 +10,7 @@
 # Checkmk requirements
 
 - name: Install the EPEL repository
-  ansible.builtin.package:
+  ansible.builtin.dnf:
     name: epel-release
     state: present
 
