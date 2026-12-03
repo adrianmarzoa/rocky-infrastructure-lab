@@ -12,4 +12,4 @@ common_packages:
 ssh_permit_root_login: "no"
 ssh_password_authentication: "no"
 ssh_max_auth_tries: 3
-ssh_allow_users: "vagrant"
+ssh_allow_users: "vagrant backup"
