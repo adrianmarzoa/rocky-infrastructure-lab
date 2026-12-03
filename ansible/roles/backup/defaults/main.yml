@@ -1,0 +1,4 @@
+---
+# Backup client configuration
+backup_ssh_private_key: "/root/.ssh/backup_ed25519"
+backup_ssh_public_key: "{{ backup_ssh_private_key }}.pub"

@@ -1,0 +1,17 @@
+---
+- name: Create .ssh client folder
+  ansible.builtin.file:
+    path: "{{ backup_ssh_private_key | dirname }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: Generate SSH keypair in backup clients for backup transfers
+  community.crypto.openssh_keypair:
+    path: "{{ backup_ssh_private_key }}"
+    type: "ed25519"
+    owner: root
+    group: root
+    mode: "0600"
+    state: present
