@@ -36,13 +36,13 @@
     - rsyslog_server
 
 - name: Apply rsyslog client role to mon01
-  hosts: control, web, db
+  hosts: service_clients
   become: true
   roles:
     - rsyslog_client
 
 - name: Apply backup role to clients
-  hosts: control, web, db
+  hosts: service_clients
   become: true
   roles:
     - backup

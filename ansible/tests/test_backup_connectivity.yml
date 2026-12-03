@@ -1,6 +1,6 @@
 ---
 - name: Validate backup connectivity
-  hosts: control, web, db
+  hosts: service_clients
   become: true
   vars:
     backup_key: "/root/.ssh/backup_ed25519"
