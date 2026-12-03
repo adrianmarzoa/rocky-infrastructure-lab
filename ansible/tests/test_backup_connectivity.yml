@@ -1,0 +1,13 @@
+---
+- name: Validate backup connectivity
+  hosts: control, web, db
+  become: true
+  vars:
+    backup_key: "/root/.ssh/backup_ed25519"
+    backup_user: "backup"
+    backup_host: "{{ hostvars['mon01']['ansible_host'] }}"
+  tasks:
+    - name: Test ssh connection to backup server
+      ansible.builtin.shell:
+        cmd: ssh -i {{ backup_key }} -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=5 {{ backup_user }}@{{ backup_host }} test -w /var/backups
+      changed_when: false
