@@ -1,8 +1,8 @@
 ---
 - name: Create backup user
   ansible.builtin.user:
-    name: "backup"
-    group: "backup"
+    name: "{{ backup_user }}"
+    group: "{{ backup_group }}"
     shell: "/bin/bash"
     create_home: true
     password_lock: true
@@ -12,6 +12,22 @@
   ansible.builtin.file:
     path: "{{ backup_storage_path }}"
     state: directory
-    owner: "backup"
-    group: "backup"
-    mode: "0750"
+    owner: "{{ backup_user }}"
+    group: "{{ backup_group }}"
+    mode: "{{ backup_storage_directory_mode }}"
+
+- name: Create SSH directory for backup user
+  ansible.builtin.file:
+    path: "{{ /home/{{ backup_user }}/.ssh }}"
+    state: directory
+    owner: "{{ backup_user }}"
+    group: "{{ backup_group }}"
+    mode: "{{ backup_ssh_directory_mode }}"
+
+- name: Install authorized client SSH pubkeys in the server
+  ansible.posix.authorized_key:
+    user: "{{ backup_user }}"
+    key: "{{ item }}"
+    state: present
+    manage_dir: false
+  loop: "{{ backup_ssh_authorized_keys }}"

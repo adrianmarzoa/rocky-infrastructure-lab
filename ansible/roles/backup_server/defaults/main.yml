@@ -1,2 +1,11 @@
 ---
+# Backup config
 backup_storage_path: "/var/backups"
+backup_user: "backup"
+backup_group: "backup"
+backup_storage_directory_mode: 0750
+
+# SSH backup access config
+backup_ssh_authorized_keys: []
+backup_ssh_directory_mode: 0700
+backup_ssh_keys_mode: 0600
