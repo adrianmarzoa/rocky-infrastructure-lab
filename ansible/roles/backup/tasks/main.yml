@@ -15,3 +15,13 @@
     group: root
     mode: "0600"
     state: present
+  
+# Associate public key to each host
+- name: Read backup SSH public key
+  ansible.builtin.slurp:
+    src: "{{ backup_ssh_public_key }}"
+  register: backup_ssh_public_key_content
+
+- name: Register backup SSH pubkey as host fact
+  ansible.builtin.set_fact:
+    backup_ssh_public_key: "{{ backup_ssh_public_key_content.content | b64decode | trim }}"
