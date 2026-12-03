@@ -35,8 +35,25 @@
   roles:
     - rsyslog_server
 
-- name: Apply rsyslog client role to clients
+- name: Apply rsyslog client role to mon01
   hosts: control, web, db
   become: true
   roles:
     - rsyslog_client
+
+- name: Apply backup role to clients
+  hosts: control, web, db
+  become: true
+  roles:
+    - backup
+
+- name: Apply backup server role to mon01
+  hosts: monitoring
+  become: true
+  vars:
+    backup_ssh_authorized_keys:
+      - "{{ hostvars['ctrl01']['backup_ssh_public_key'] }}"
+      - "{{ hostvars['web01']['backup_ssh_public_key'] }}"
+      - "{{ hostvars['db01']['backup_ssh_public_key'] }}"
+  roles:
+    - backup_server
