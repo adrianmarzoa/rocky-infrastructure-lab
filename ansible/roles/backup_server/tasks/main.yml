@@ -1,4 +1,9 @@
 ---
+- name: Create backup group
+  ansible.builtin.group:
+    name: "{{ backup_group }}"
+    state: present
+
 - name: Create backup user
   ansible.builtin.user:
     name: "{{ backup_user }}"
@@ -18,7 +23,7 @@
 
 - name: Create SSH directory for backup user
   ansible.builtin.file:
-    path: "{{ /home/{{ backup_user }}/.ssh }}"
+    path: "/home/{{ backup_user }}/.ssh"
     state: directory
     owner: "{{ backup_user }}"
     group: "{{ backup_group }}"
