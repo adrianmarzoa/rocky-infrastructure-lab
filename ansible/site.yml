@@ -35,7 +35,7 @@
   roles:
     - rsyslog_server
 
-- name: Apply rsyslog client role to mon01
+- name: Apply rsyslog client role to clients
   hosts: control, web, db
   become: true
   roles:
