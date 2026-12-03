@@ -36,3 +36,9 @@
     state: present
     manage_dir: false
   loop: "{{ backup_ssh_authorized_keys }}"
+
+  # Install rsync
+- name: Install rsync
+  ansible.builtin.dnf:
+    name: rsync
+    state: present
