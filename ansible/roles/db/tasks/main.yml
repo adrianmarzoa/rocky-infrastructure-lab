@@ -24,7 +24,7 @@
     owner: root
     group: root
     mode: "0644"
-    validate: mariadb --defaults-file=%s --validate-config
+    validate: sh -c 'mysqld --defaults-file=%s --user=mysql --help --verbose >/dev/null'
   notify: "Restart MariaDB"
 
 - name: Create app database

@@ -23,8 +23,12 @@
     owner: root
     group: root
     mode: "0644"
-    validate: httpd -t -f %s
   notify: Reload apache
+
+- name: Check apache configuration
+  ansible.builtin.shell:
+    cmd: httpd -t
+  changed_when: false
 
 - name: Allow apache to relay connections
   ansible.posix.seboolean:
