@@ -32,7 +32,7 @@
     name: rsync
     state: present
 
-# Backup
+# /etc Backup
 - name: Deploy /etc backup script
   ansible.builtin.template:
     src: backup_etc.sh.j2
@@ -40,4 +40,35 @@
     owner: root
     group: root
     mode: "0750"
+
+# db hosts mariadb database backup
+- name: Create Mariadb backup user
+  community.mysql.mysql_user:
+    name: "{{ backup_db_user }}"
+    password: "{{ backup_db_user_password }}"
+    host: localhost
+    state: present
+    priv: "{{ backup_db_name }}.*:SELECT, SHOW VIEW, TRIGGER, EVENT"
+    login_unix_socket: "{{ backup_database_socket }}" # We use unix socket to internal communication instead of TCP (faster and more secure)
+  when: backup_db_enabled
+  tags: test
+
+- name: Deploy backup script defaults extra file # Avoids expose backup user and password in mysqldump process arguments
+  ansible.builtin.template:
+    src: backup_mariadb.cnf.j2
+    dest: /usr/local/sbin/backup_mariadb.cnf
+    owner: root
+    group: root
+    mode: "0600"
+  when: backup_db_enabled
+  tags: test
+
+- name: Deploy MariaDB database backup script
+  ansible.builtin.template:
+    src: backup_mariadb.sh.j2
+    dest: /usr/local/sbin/backup_mariadb.sh
+    owner: root
+    group: root
+    mode: "0750"
+  when: backup_db_enabled
   tags: test

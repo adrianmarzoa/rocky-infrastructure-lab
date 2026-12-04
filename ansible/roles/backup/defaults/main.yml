@@ -5,6 +5,15 @@ backup_ssh_public_key: "{{ backup_ssh_private_key }}.pub"
 
 # Backup file format
 backup_path: "/var/backups/{{ inventory_hostname }}"
+backup_etc_path: "{{ backup_path }}/etc"
 backup_source_path: "/etc"
 backup_file_format: "{{ ansible_facts['date_time']['date'] }}_{{ ansible_facts['date_time']['time'] | replace(':', '-') }}.tar.gz"
 backup_server: "{{ hostvars['mon01']['ansible_host'] }}"
+
+# Database backup
+backup_db_path: "{{ backup_path }}/db"
+backup_db_enabled: false
+backup_db_user: "backup"
+backup_db_user_password: "{{ vault_backup_db_password }}"
+backup_db_name: "appdb"
+backup_database_socket: "/var/lib/mysql/mysql.sock"
