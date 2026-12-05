@@ -5,16 +5,15 @@
 
 set -eu
 
-dnf -qy install ansible-core
+dnf -qy install ansible-core epel-release sshpass
 
 # If vagrant user in ctrl node doestn't have a ssh key pair, we create it
-KEY="/home/vagrant/.ssh/id_ed25519"
+KEY="/home/vagrant/.ssh/ssh_ed25519"
+
 if [[ ! -f "${KEY}" ]]; then
     sudo -u vagrant ssh-keygen -t ed25519 -N "" -f "${KEY}"
 fi
 
-# Copy Ctrl node SSH public key to shared folder (auto created by vagrant)
-mkdir -p "/vagrant/.shared"
-cp "${KEY}".pub "/vagrant/.shared/control.pub"
-
-# 
+for host in "$@"; do
+    sudo -u vagrant sshpass -p "vagrant" ssh-copy-id -o StrictHostKeyChecking=no -i "${KEY}.pub" vagrant@"${host}"
+done
