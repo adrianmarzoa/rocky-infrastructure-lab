@@ -17,3 +17,7 @@ backup_db_user: "backup"
 backup_db_user_password: "{{ vault_backup_db_password }}"
 backup_db_name: "appdb"
 backup_database_socket: "/var/lib/mysql/mysql.sock"
+
+# Timer backup hour
+backup_hour: 02
+backup_minute: 00

@@ -1,0 +1,9 @@
+[Unit]
+Description=Backup service for rocky infrastructure lab.
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/backup_etc.sh
+{% if backup_db_enabled %}
+ExecStart=/usr/local/sbin/backup_mariadb.sh
+{% endif %}

@@ -51,8 +51,8 @@
     priv: "{{ backup_db_name }}.*:SELECT, SHOW VIEW, TRIGGER, EVENT"
     login_unix_socket: "{{ backup_database_socket }}" # We use unix socket to internal communication instead of TCP (faster and more secure)
   when: backup_db_enabled
-  tags: test
 
+# Backup scripts
 - name: Deploy backup script defaults extra file # Avoids expose backup user and password in mysqldump process arguments
   ansible.builtin.template:
     src: backup_mariadb.cnf.j2
@@ -61,7 +61,6 @@
     group: root
     mode: "0600"
   when: backup_db_enabled
-  tags: test
 
 - name: Deploy MariaDB database backup script
   ansible.builtin.template:
@@ -71,4 +70,27 @@
     group: root
     mode: "0750"
   when: backup_db_enabled
-  tags: test
+
+# Backup service and timer
+- name: Deploy backup service
+  ansible.builtin.template:
+    src: backup.service.j2
+    dest: /etc/systemd/system/backup.service
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Deploy backup timer
+  ansible.builtin.template:
+    src: backup.timer.j2
+    dest: /etc/systemd/system/backup.timer
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Enable and start backup timer
+  ansible.builtin.systemd_service:
+    name: backup.timer
+    state: started
+    enabled: true
+    daemon_reload: true
