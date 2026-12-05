@@ -17,6 +17,6 @@ tar -czpf "${BACKUP_FILE}" "${BACKUP_SOURCE}"
 echo "Backup created successfully: ${BACKUP_FILE}"
 
 # Transfer backup to monitoring server
-rsync -av --mkpath -e "ssh -i {{ backup_ssh_private_key }} -o BatchMode=yes" ${BACKUP_FILE} backup@${BACKUP_SERVER}:${BACKUP_ETC_PATH}
+rsync -av --mkpath -e "ssh -i {{ backup_ssh_private_key }} -o BatchMode=yes" ${BACKUP_FILE} backup@${BACKUP_SERVER}:${BACKUP_FILE}
 
-echo "Backup transfered successfully to ${BACKUP_SERVER} at folder: ${BACKUP_ETC_PATH}"
+echo "Backup transfered successfully to ${BACKUP_SERVER} at path: ${BACKUP_FILE}"

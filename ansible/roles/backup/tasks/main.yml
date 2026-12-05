@@ -71,6 +71,19 @@
     mode: "0750"
   when: backup_db_enabled
 
+# Obtain backup server public key
+- name: Obtain backup server public key
+  ansible.builtin.command: 
+    cmd: "ssh-keyscan -t ed25519 {{ backup_server }}"
+  register: server_pubkey
+
+- name: Install backup server pubkey in known_hosts
+  ansible.builtin.known_hosts:
+    name: "{{ backup_server }}"
+    key: "{{ server_pubkey.stdout }}"
+    path: "/root/.ssh/known_hosts"
+    state: present
+
 # Backup service and timer
 - name: Deploy backup service
   ansible.builtin.template:
