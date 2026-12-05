@@ -2,16 +2,24 @@
 
 set -eu
 
-BACKUP_DIR="{{ backup_db_path }}"
+# Set script variables
+BACKUP_DB_DIR="{{ backup_db_path }}"
 BACKUP_USER="{{ backup_db_user }}"
 DB="{{ backup_db_name }}"
 TIMESTAMP="$(date +%Y-%m-%d_%H-%M-%S)"
-BACKUP_FILE="${BACKUP_DIR}/${DB}_${TIMESTAMP}.sql"
+BACKUP_FILE="${BACKUP_DB_DIR}/${DB}_${TIMESTAMP}.sql"
+BACKUP_SERVER="{{ backup_server }}"
 
-mkdir -p ${BACKUP_DIR}
+mkdir -p ${BACKUP_DB_DIR}
 
+# Create local db backup
 mysqldump --defaults-extra-file="/usr/local/sbin/backup_mariadb.cnf" --single-transaction --routines --triggers --events --databases "${DB}" > "${BACKUP_FILE}"
 
 gzip "${BACKUP_FILE}"
 
 echo "MariaDB backup created successfully: ${BACKUP_FILE}.gz"
+
+# Send backup to monitoring server
+rsync -av --mkpath -e "ssh -i {{ backup_ssh_private_key }} -o BatchMode=yes" ${BACKUP_FILE}.gz backup@${BACKUP_SERVER}:${BACKUP_DB_DIR}
+
+echo "MariaDB backup sended successfully to monitoring server at ${BACKUP_SERVER} at path: ${BACKUP_FILE}"
