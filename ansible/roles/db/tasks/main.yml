@@ -37,7 +37,7 @@
   community.mysql.mysql_user:
     name: "{{ db_app_user }}"
     host: "{{ db_client_host }}"
-    password: "{{ db_app_password }}"
+    password: "{{ db_appuser_password }}"
     priv: "{{ db_app_name }}.*:SELECT,INSERT,UPDATE,DELETE" # Principle of least privilege to the user to all appdb tables
     state: present
     login_unix_socket: "{{ login_unix_socket }}"

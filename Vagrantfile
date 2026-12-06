@@ -56,7 +56,7 @@ Vagrant.configure("2") do |config|
       node.vm.provision "shell", name: "Add hosts to /etc/hosts", path:"provision/setup-hosts.sh", args: MACHINES.map{|name, options| "#{options[:ip]} #{name}"}
 
       if options[:control]
-        node.vm.synced_folder ".", "/vagrant", mount_options: ["dmode=755", "fmode=644"]
+        node.vm.synced_folder ".", "/vagrant", mount_options: ["dmode=755", "fmode=644"], type: "rsync"
         node.vm.provision "shell", name: "Ctrl node setup Ansible & SSH", path: "provision/boot-ctrl-node.sh", args: MACHINES.keys
       else
         node.vm.synced_folder ".", "/vagrant", disabled: true

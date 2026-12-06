@@ -14,7 +14,7 @@ backup_server: "{{ hostvars['mon01']['ansible_host'] }}"
 backup_db_path: "{{ backup_path }}/db"
 backup_db_enabled: false
 backup_db_user: "backup"
-backup_db_user_password: "{{ vault_backup_db_password }}"
+backup_db_user_password: "{{ vault_backup_db_user_password }}"
 backup_db_name: "appdb"
 backup_database_socket: "/var/lib/mysql/mysql.sock"
 

@@ -6,7 +6,7 @@ db_packages:
 
 # Database config
 db_app_name: appdb
-db_app_password: "{{ vault_db_app_password }}"
+db_appuser_password: "{{ vault_db_appuser_password }}"
 db_app_user: appuser
 db_client_host: "{{ hostvars['web01']['ansible_host'] }}"
 db_bind_address: "{{ hostvars['db01']['ansible_host'] }}"
