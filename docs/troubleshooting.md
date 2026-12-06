@@ -35,15 +35,23 @@ Syntax check was ok.
 When doing `vagrant up` throws error: /sbin/mount.vboxsf: mounting failed with the error: No such device
 
 ### Cause
-When we installed an older image of RockyLinux in another proyect in Virtualbox. Someway VBGuest Additions became outdated or uninstalled.
+The RockyLinux image installed in the infrasturcture has a very new kernel. VirtualBox is installing VirtualBox Guest Additions in version 7.2.4 which are an old version for this kernel. The system failed when compiling the Guest Additions.
 
 ### Resolution
-`vagrant plugin install vagrant-vbguest`. This plugin allows Vagrant to fix VBGuest Additions problems, checking VBox version and installing compatible versions.
+Change vagrant folder sharing system to `rsync` instead of `vboxsf`. We can activate change detection with:
+```bash
+vagrant rsync-auto
+```
 
 ### Verification
-`vagrant up`. No errors.
+`vagrant up`.
+
+No errors.
+
 `vagrant ssh ctrl01`
-`cd /vagrant`. Can access the folder.
+`cd /vagrant/ansible`.
+
+We are able to access the folder.
 
 ## Issue 004: Unable to start service mariadb
 
